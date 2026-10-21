@@ -1,0 +1,186 @@
+    :root{
+            --page-background-color:#f8fafc;
+            --text-color:#1e293b;
+            --primary-color:#2563eb;
+            --visited-color:#1d4ed8;
+            --active-color:#1e3a8a;
+        }
+        
+        
+       
+       html {
+            scroll-behavior: smooth;
+        }
+
+        table {
+            border-collapse: separate;
+            border-spacing: 10px;
+            border: 1px solid #cbd5e1;
+            width: 100%;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        img {
+            width: 450px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .project-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .project-card figure {
+            margin: 0;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .video-player {
+            position: relative;
+            display: inline-block;
+            max-width: 100%;
+        }
+
+        .video-player video {
+            display: block;
+            max-width: 100%;
+        }
+
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            background: rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 150ms ease;
+        }
+
+        .video-player:hover .play-overlay,
+        .video-player:focus-within .play-overlay {
+            opacity: 0;
+        }
+
+        .play-overlay span {
+            padding: 0.75rem 1rem;
+            border: 0;
+            border-radius: 0.25rem;
+            background: #fff;
+            color: #111;
+            font: inherit;
+            font-size: 1.25rem;
+        }
+
+        body{
+
+            background-color:var(--page-background-color);
+            color:var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height:1.6;
+        }
+        
+        h1{
+            color: #2563eb;
+            font-size:2.5rem;
+        
+        }
+        h2{
+            color: #1e40af;
+            font-size:20px;
+            margin-bottom:20px;
+            margin-top:0;
+            
+        }
+        h3{
+            color: #475569;
+            font-weight:600;
+        }
+        h1, h2, h3{
+            font-family:Georgia, Serif;
+        }
+        a {
+            color:var(--primary-color);
+            text-decoration:none;
+            transition:color 0.15s ease;
+        }
+a:visited {
+    color:var(--visited-color);
+}
+a:hover { 
+    color:#f59e0b;
+    text-decoration:underline;
+}
+a:focus {
+    outline:3px solid var(--primary-color);
+    outline-offset:3px;
+}
+a:active {
+    color:var(--active-color);
+}
+
+aside{
+    border-left: 4px solid #f59e0b;
+    padding-left: 20px;
+}
+
+#contact-form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+#contact-form > label {
+    font-weight: 600;
+}
+
+#contact-form > input,
+#contact-form > textarea,
+#contact-form select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #94a3b8;
+    border-radius: 0.25rem;
+    font: inherit;
+}
+
+#contact-form fieldset {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+#contact-form button {
+    justify-self: start;
+    padding: 0.6rem 1rem;
+    font: inherit;
+    cursor: pointer;
+}
+.container{
+    width: clamp(0px, calc(100% - 2rem), 1100px);
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.container-narrow {
+    max-width: 800px;
+}
