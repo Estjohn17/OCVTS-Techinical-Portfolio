@@ -90,6 +90,7 @@
         <h1>Evan L. St.John</h1>
         <h2><em>Student</em></h2>
         <p>Hello, my name is Evan L. St.John and I am a <strong>Student with a passion for web development.</strong></p>
+        <button id="toggle-theme" type="button">Toggle Theme</button>
     </header>
     <nav aria-label="Main navigation">
         <ul>
@@ -140,14 +141,15 @@
             <li>Penetration Testing</li>
             <li>Cybersecurity</li>
             <li>Web Development
-                <ol type="a">
+                <ul id="skillsList">
                     <li>HTML</li>
-                    <li>CSS </li>
-                </ol>
+                    <li>CSS</li>
+                </ul>
+            </li>
             <li>JavaScript</li>
             <li>Programming (JavaScript)</li>
             <li>Python</li>
-                </ol>
+        </ol>
                 <h3>Career Timeline</h3>
                 <!--timeline list-->
                 <ol class="timeline" start="2026" reversed>
@@ -198,8 +200,14 @@
                 </tr>
             </tfoot>
         </table>
+        <label for="project-filter">Filter projects:</label>
+        <select id="project-filter">
+            <option value="all">All</option>
+            <option value="web">Web</option>
+            <option value="app">App</option>
+        </select>
         <div class="projects-grid">
-            <article class="project-card">
+            <article class="project-card" data-category="web">
                 <span class="badge">Featured</span>
                 <span class="badge badge-new">New</span>
                 <figure>
@@ -207,13 +215,13 @@
                     <figcaption>E-Commerce Dashboard</figcaption>
                 </figure>
             </article>
-            <article class="project-card">
+            <article class="project-card" data-category="app">
                 <figure>
                     <img src="https://placehold.co/450x300/png?text=Weather+App" width="450" height="300" alt="Preview thumbnail for the Weather App project" loading="lazy">
                     <figcaption>Weather App</figcaption>
                 </figure>
             </article>
-            <article class="project-card">
+            <article class="project-card" data-category="app">
                 <figure>
                     <img src="https://placehold.co/450x300/png?text=Task+Manager" width="450" height="300" alt="Preview thumbnail for the Task Manager project" loading="lazy">
                     <figcaption>Task Manager</figcaption>
