@@ -1,3 +1,79 @@
+const projects = [
+    {
+        title: "E-Commerce Dashboard",
+        year: 2026,
+        tech: ["HTML", "CSS", "JavaScript"],
+        image: "https://placehold.co/450x300/png?text=E-Commerce+Dashboard",
+        description: "A dashboard concept for managing an online store.",
+        category: "web",
+        featured: true,
+        links: {
+            github: "https://github.com/your-username/e-commerce-dashboard",
+            live: "https://your-username.github.io/e-commerce-dashboard"
+        }
+    },
+    {
+        title: "Weather App",
+        year: 2025,
+        tech: ["HTML", "CSS", "JavaScript"],
+        image: "https://placehold.co/450x300/png?text=Weather+App",
+        description: "A weather application concept.",
+        category: "app",
+        featured: false,
+        links: {
+            github: "https://github.com/your-username/weather-app",
+            live: "https://your-username.github.io/weather-app"
+        }
+    },
+    {
+        title: "Task Manager",
+        year: 2024,
+        tech: ["HTML", "CSS", "JavaScript"],
+        image: "https://placehold.co/450x300/png?text=Task+Manager",
+        description: "A task management application concept.",
+        category: "app",
+        featured: false,
+        links: {
+            github: "https://github.com/your-username/task-manager",
+            live: "https://your-username.github.io/task-manager"
+        }
+    }
+];
+
+projects.sort((a, b) => a.year - b.year);
+
+const projectsContainer = document.getElementById("projectsContainer");
+projectsContainer.innerHTML = projects.map((project) => `
+    <div class="project-card" data-category="${project.category}">
+        ${project.featured ? '<span class="badge">Featured</span>' : ""}
+        <figure>
+            <img src="${project.image}" alt="Preview thumbnail for the ${project.title} project" loading="lazy">
+            <figcaption>${project.title}</figcaption>
+        </figure>
+        <p>${project.description}</p>
+        <p><strong>Technologies:</strong> ${project.tech.join(", ")}</p>
+        <p><a href="${project.links.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="${project.links.live}" target="_blank" rel="noopener noreferrer">Live Demo</a></p>
+    </div>
+`).join("");
+
+console.log(projects);
+console.log(projects[1].title);
+
+const skills = {
+    frontend: ["HTML", "CSS", "JavaScript", "React"],
+    backend: ["Node.js", "Express"],
+    tools: ["Git", "GitHub"],
+    listAll() {
+        return [...this.frontend, ...this.backend, ...this.tools];
+    }
+};
+
+console.log(skills.frontend.length);
+skills.backend.push("Python");
+console.log(skills.listAll());
+console.log(JSON.stringify(skills));
+
 const savedTheme = localStorage.getItem("themePreference");
 let isDark = savedTheme === "dark";
 
