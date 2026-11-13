@@ -10,23 +10,42 @@
     <meta property="og:image" content="favicon.ico">
     <link rel="icon" href="favicon.ico">
     <title>Evan L. St.John Portfolio</title>
-    <link rel="stylesheet" href="../Css/Portfolio.css">
+    <link rel="stylesheet" href="css/Portfolio.css">
+    <script src="js/Js.js" defer></script>
 </head>
 
 <body id="top">
+    <script>
+        console.log("Welcome to Evan L. St.John's Portfolio!");
+        console.warn("This is a portfolio website. Please explore the sections to learn more about my skills and projects.");
+        console.time("Portfolio Load Time");
+        window.addEventListener("load", () => {
+            console.timeEnd("Portfolio Load Time");
+        });
+
+        function sayHello() {
+            alert("Thanks for visiting!");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("say-hello").addEventListener("click", sayHello);
+            document.getElementById("print-page").addEventListener("click", () => window.print());
+            document.getElementById("clear-console").addEventListener("click", () => console.clear());
+        });
+    </script>
     <!-- Chapter 2: Header Content -->
     <header>
         <h1>Evan L. St.John</h1>
         <h2><em>Student</em></h2>
         <p>Hello, my name is Evan L. St.John and I am a <strong>Student with a passion for web development.</strong></p>
-        <nav>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
     </header>
+    <nav aria-label="Main navigation">
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 
     <!-- About Section -->
     <!--<p lang="es">Hola, esto es mi portafolio.</p> -->
@@ -52,7 +71,7 @@
                 <picture>
                     <source media="(min-width: 900px)" srcset="https://th.bing.com/th/id/OIP.j_1Pb-BlOVn736QQOgQkwwHaHa?w=900&amp;h=900&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3">
                     <source media="(min-width: 450px)" srcset="https://th.bing.com/th/id/OIP.j_1Pb-BlOVn736QQOgQkwwHaHa?w=450&amp;h=450&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3">
-                    <img src="https://th.bing.com/th/id/OIP.j_1Pb-BlOVn736QQOgQkwwHaHa?w=190&amp;h=190&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3" alt="Evan St. John" loading="lazy">
+                    <img class="profile-img" src="https://th.bing.com/th/id/OIP.j_1Pb-BlOVn736QQOgQkwwHaHa?w=190&amp;h=190&amp;c=7&amp;r=0&amp;o=7&amp;pid=1.7&amp;rm=3" alt="Evan St. John" loading="lazy">
                 </picture>
                 <figcaption>Evan L. St.John</figcaption>
             </figure>
@@ -64,7 +83,7 @@
         <div class="container">
         <h2>Skills</h2>
         <h3>Technical Skills</h3>
-        <ol>
+        <ol class="skills-list">
             <li>Penetration Testing</li>
             <li>Cybersecurity</li>
             <li>Web Development
@@ -125,8 +144,10 @@
                 </tr>
             </tfoot>
         </table>
-        <div class="project-grid">
+        <div class="projects-grid">
             <article class="project-card">
+                <span class="badge">Featured</span>
+                <span class="badge badge-new">New</span>
                 <figure>
                     <img src="https://placehold.co/450x300/png?text=E-Commerce+Dashboard" width="450" height="300" alt="Preview thumbnail for the E-Commerce Dashboard project" loading="lazy">
                     <figcaption>E-Commerce Dashboard</figcaption>
@@ -221,8 +242,13 @@
                 <option value="Referral">
                 <option value="Other">
             </datalist>
-            <button type="submit">Send Message 🚀</button>
-            <button type="reset">Clear Form</button>
+            <div class="form-actions">
+                <button type="submit">Send Message 🚀</button>
+                <button type="reset">Clear Form</button>
+                <button id="say-hello" type="button">Click Me</button>
+                <button id="print-page" type="button">Print Page</button>
+                <button id="clear-console" type="button">Clear Console</button>
+            </div>
         </form>
         </div>
         <p>To print this page, use your browser's print command.</p>
@@ -242,5 +268,8 @@
     <ul>
         <div> Blahh</div>
     </ul>
+    <button id="backToTop" type="button" aria-label="Back to top">
+        <span aria-hidden="true">&#8679;</span>
+    </button>
 </body>
 </html>
