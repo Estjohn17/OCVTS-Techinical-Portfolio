@@ -27,10 +27,62 @@
             alert("Thanks for visiting!");
         }
 
+        function calculateExperience(startYear) {
+            return new Date().getFullYear() - startYear;
+        }
+
+        function validateForm() {
+            const name = document.getElementById("contact-name").value.trim();
+            const email = document.getElementById("contact-email").value.trim();
+            const message = document.getElementById("contact-message").value.trim();
+
+            if (!name || !email || !message) {
+                alert("Please fill in all fields");
+                return false;
+            }
+
+            if (!email.includes("@") || !email.includes(".")) {
+                alert("Please enter an email address containing @ and .");
+                return false;
+            }
+
+            alert("Message sent!");
+            return false;
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("say-hello").addEventListener("click", sayHello);
             document.getElementById("print-page").addEventListener("click", () => window.print());
             document.getElementById("clear-console").addEventListener("click", () => console.clear());
+            document.getElementById("expYears").textContent = calculateExperience(2022);
+            document.getElementById("last-updated").textContent = new Date().toLocaleString();
+
+            const contactSection = document.getElementById("contact");
+            const toggleContactButton = document.getElementById("toggle-contact");
+            toggleContactButton.addEventListener("click", () => {
+                contactSection.hidden = !contactSection.hidden;
+                toggleContactButton.setAttribute("aria-expanded", String(!contactSection.hidden));
+                toggleContactButton.textContent = contactSection.hidden ? "Show Contact" : "Hide Contact";
+            });
+
+            document.getElementById("contact-form").addEventListener("submit", (event) => {
+                event.preventDefault();
+                validateForm();
+            });
+
+            const projectTable = document.querySelector("#projects table");
+            const projectRowCount = document.getElementById("project-row-count");
+            const updateProjectRowCount = () => {
+                const rows = document.querySelectorAll("table tbody tr");
+                console.log(rows.length);
+                projectRowCount.textContent = `Project table rows: ${rows.length}`;
+            };
+
+            updateProjectRowCount();
+            new MutationObserver(updateProjectRowCount).observe(projectTable, {
+                childList: true,
+                subtree: true
+            });
         });
     </script>
     <!-- Chapter 2: Header Content -->
@@ -59,6 +111,7 @@
         <br>
         <hr>
         <p> I hope to improve my skills I want my work to be of the highest quality and benifit to you.</p>
+        <p>Experience: <span id="expYears">0</span>+ years</p>
     <hr>
         <blockquote cite="https://www.webnovel.com/book/shadow-slave_221965462">
             <p> I am Currently Reading <mark><a href="https://www.webnovel.com/book/shadow-slave_221965462">Shadow Slave</a></mark></p>
@@ -114,6 +167,7 @@
         <div class="container">
         <h2>Projects</h2>
         <!-- Project details will be added here -->
+         <p id="project-row-count">Project table rows: 0</p>
          <table>
             <thead>
                 <tr>
@@ -198,6 +252,7 @@
     </section>
 
     <!-- Contact Section -->
+    <button id="toggle-contact" type="button" aria-controls="contact" aria-expanded="true">Hide Contact</button>
     <section id="contact">
         <div class="container">
         <h2>Contact</h2>
@@ -207,7 +262,8 @@
         <form id="contact-form"
               action="mailto:evastjohn15@gmail.com?subject=Portfolio%20Inquiry"
               method="POST"
-              enctype="text/plain">
+              enctype="text/plain"
+              novalidate>
             <label for="contact-name">Your Name</label>
             <input id="contact-name" type="text" name="name" placeholder="Your Name" autocomplete="name" required>
             <label for="contact-email">Your Email</label>
@@ -263,6 +319,7 @@
         </p>
         <p><a href="C:\Users\43491\Downloads\Evan St.John Resume.pdf" download>Download Resume</a></p>
         <p><a href="#top">Back to Top</a></p>
+        <p>Last updated: <time id="last-updated"></time></p>
     </footer>
 
     <ul>
