@@ -78,6 +78,19 @@ const savedTheme = localStorage.getItem("themePreference");
 let isDark = savedTheme === "dark";
 
  const nav = document.querySelector("nav");
+nav.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+        const target = document.getElementById(link.getAttribute("href").slice(1));
+        if (!target) {
+            return;
+        }
+
+        event.preventDefault();
+        target.style.scrollMarginTop = `${nav.offsetHeight}px`;
+        target.scrollIntoView({ behavior: "smooth" });
+    });
+});
+
  const backToTop = document.querySelector("#backToTop");
  const projectCards = document.querySelectorAll(".project-card");
  const projectFilters = {
@@ -159,6 +172,17 @@ let isDark = savedTheme === "dark";
      isDark = !isDark;
      applyTheme();
      localStorage.setItem("themePreference", isDark ? "dark" : "light");
+ }
+
+ function printPortfolio() {
+     window.print();
+ }
+
+ function printResume() {
+     const cleanup = () => document.body.classList.remove("resume-print");
+     window.addEventListener("afterprint", cleanup, { once: true });
+     document.body.classList.add("resume-print");
+     window.print();
  }
 
  if (savedTheme) {
@@ -268,3 +292,30 @@ let isDark = savedTheme === "dark";
  lastUpdatedElement.textContent = `Updated ${relativeLabel}`;
  lastUpdatedElement.dateTime = lastUpdated.toISOString();
 
+
+function showWelcomeMessage() {
+    alert("Thanks for exploring my portfolio!");
+}
+
+setTimeout(showWelcomeMessage, 5000);
+
+const visitTips = [
+    "Explore the project cards to learn about my work.",
+    "Use the project filter to browse web and app projects.",
+    "Try the theme button to change the page's appearance."
+];
+let currentTipIndex = 0;
+const visitTipElement = document.getElementById("visitTip");
+
+function rotateVisitTip() {
+    visitTipElement.textContent = `Tip of the Visit: ${visitTips[currentTipIndex]}`;
+    currentTipIndex = (currentTipIndex + 1) % visitTips.length;
+}
+
+rotateVisitTip();
+setInterval(() => {
+    showRandomProject();
+    rotateVisitTip();
+}, 10000);
+
+countdowntimer("2026-12-31T23:59:59", "countdownTimer");

@@ -52,7 +52,8 @@
 
         document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("say-hello").addEventListener("click", sayHello);
-            document.getElementById("print-page").addEventListener("click", () => window.print());
+            document.getElementById("print-page").addEventListener("click", printPortfolio);
+            document.getElementById("download-resume").addEventListener("click", printResume);
             document.getElementById("clear-console").addEventListener("click", () => console.clear());
             document.getElementById("expYears").textContent = calculateExperience(2022);
             const contactSection = document.getElementById("contact");
@@ -92,6 +93,7 @@
             <strong>Today's Featured Project:</strong>
             <span id="featuredProjectTitle"></span>
         </aside>
+        <aside id="visitTip" class="featured-project-banner" aria-live="polite"></aside>
         <button id="toggle-theme" type="button">Toggle Theme</button>
     </header>
     <nav aria-label="Main navigation">
@@ -300,13 +302,47 @@
         </div>
     </section>
 
+    <section id="resumeContent" class="resume-content" aria-labelledby="resumeName">
+        <h1 id="resumeName">Evan L. St.John</h1>
+        <p>Student | Aspiring Cybersecurity and Penetration Testing</p>
+        <p>
+            evastjohn15@gmail.com |
+            (848) 298-4900 |
+            github.com/Estjohn17
+        </p>
+
+        <h2>Profile</h2>
+        <p>
+            Student building skills in cybersecurity, penetration testing, and web development.
+            Interested in protecting digital information and helping ensure website security.
+        </p>
+
+        <h2>Technical Skills</h2>
+        <p>Cybersecurity, penetration testing, HTML, CSS, JavaScript, Python, React, Node.js, Express, Git, and GitHub.</p>
+
+        <h2>Projects</h2>
+        <ul>
+            <li><strong>Portfolio Website (2026):</strong> Personal portfolio built with HTML, CSS, and JavaScript.</li>
+            <li><strong>E-Commerce Dashboard (2026):</strong> Dashboard concept for managing an online store.</li>
+            <li><strong>Weather App (2025):</strong> Weather application concept.</li>
+            <li><strong>Task Manager (2024):</strong> Task management application concept.</li>
+        </ul>
+
+        <h2>Learning &amp; Development</h2>
+        <ul>
+            <li>Web development: HTML and CSS (2022–2026)</li>
+            <li>Cybersecurity fundamentals (began in 2025)</li>
+            <li>Continuing to develop technical skills (2026)</li>
+        </ul>
+    </section>
+
     <!-- Footer -->
     <footer>
         <p>
             <a href="https://github.com/Estjohn17" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://linkedin.com/in/Evan St John" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </p>
-        <p><a href="C:\Users\43491\Downloads\Evan St.John Resume.pdf" download>Download Resume</a></p>
+        <p><button id="download-resume" type="button">Download Resume</button></p>
         <p><a href="#top">Back to Top</a></p>
         <p>Last updated: <time id="last-updated"></time></p>
     </footer>

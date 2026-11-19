@@ -481,3 +481,43 @@ footer {
     max-width: 800px;
     margin: 0 auto;
 }
+
+.scroll-behavior {
+    scroll-behavior: smooth;
+}
+
+.resume-content {
+    display: none;
+}
+
+@media print {
+    body,
+    body * {
+        color: #000 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    nav,
+    button {
+        display: none !important;
+    }
+
+    body.resume-print > :not(#resumeContent) {
+        display: none !important;
+    }
+
+    body.resume-print > #resumeContent {
+        display: block !important;
+        max-width: 8in;
+        margin: 0 auto;
+        padding: 0.25in;
+        font: 11pt/1.4 Arial, sans-serif;
+    }
+
+    body.resume-print > #resumeContent h1,
+    body.resume-print > #resumeContent h2 {
+        margin-bottom: 0.3em;
+    }
+}
