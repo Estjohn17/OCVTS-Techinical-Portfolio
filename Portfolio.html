@@ -55,8 +55,6 @@
             document.getElementById("print-page").addEventListener("click", () => window.print());
             document.getElementById("clear-console").addEventListener("click", () => console.clear());
             document.getElementById("expYears").textContent = calculateExperience(2022);
-            document.getElementById("last-updated").textContent = new Date().toLocaleString();
-
             const contactSection = document.getElementById("contact");
             const toggleContactButton = document.getElementById("toggle-contact");
             toggleContactButton.addEventListener("click", () => {
@@ -90,6 +88,10 @@
         <h1>Evan L. St.John</h1>
         <h2><em>Student</em></h2>
         <p>Hello, my name is Evan L. St.John and I am a <strong>Student with a passion for web development.</strong></p>
+        <aside id="featuredProjectBanner" class="featured-project-banner" aria-live="polite">
+            <strong>Today's Featured Project:</strong>
+            <span id="featuredProjectTitle"></span>
+        </aside>
         <button id="toggle-theme" type="button">Toggle Theme</button>
     </header>
     <nav aria-label="Main navigation">

@@ -194,3 +194,77 @@ let isDark = savedTheme === "dark";
  backToTop.addEventListener("click", () => {
      window.scrollTo({ top: 0, behavior: "smooth" });
  });
+
+ let lastFeaturedIndex = -1;
+
+ function showRandomProject() {
+     if (projects.length === 0) {
+         return;
+     }
+
+     let index;
+     do {
+         index = Math.floor(Math.random() * projects.length);
+     } while (projects.length > 1 && index === lastFeaturedIndex);
+
+     lastFeaturedIndex = index;
+     const project = projects[index];
+     const bannerTitle = document.getElementById("featuredProjectTitle");
+
+     bannerTitle.textContent = project.title;
+     console.log("Today's featured project: " + project.title);
+ }
+
+ showRandomProject();
+
+ const rawInput = " Ayden Roddy ";
+
+ const trimmedInput = rawInput.trim();
+ console.log(trimmedInput);
+
+ const lowercaseInput = trimmedInput.toLowerCase();
+ console.log(lowercaseInput);
+
+ const normalizedInput = lowercaseInput.replace(/\d/g, "");
+ console.log(normalizedInput);
+
+ function capitalizeWords(input) {
+     return input
+         .split(" ")
+         .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+         .join(" ");
+ }
+
+ const isValidInput = /^[A-Za-z ]+$/.test(trimmedInput);
+ console.log("Input contains only letters and spaces:", isValidInput);
+
+ if (isValidInput) {
+     const capitalizedInput = capitalizeWords(normalizedInput);
+     console.log(capitalizedInput);
+ }
+ 
+ const lastUpdatedElement = document.getElementById("last-updated");
+ const lastUpdated = new Date(document.lastModified);
+ const relativeTime = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+ const elapsedSeconds = Math.max(0, Math.floor((Date.now() - lastUpdated.getTime()) / 1000));
+ let relativeLabel;
+
+ if (elapsedSeconds < 60) {
+     relativeLabel = "just now";
+ } else if (elapsedSeconds < 3600) {
+     relativeLabel = relativeTime.format(-Math.floor(elapsedSeconds / 60), "minute");
+ } else if (elapsedSeconds < 86400) {
+     relativeLabel = relativeTime.format(-Math.floor(elapsedSeconds / 3600), "hour");
+ } else if (elapsedSeconds < 604800) {
+     relativeLabel = relativeTime.format(-Math.floor(elapsedSeconds / 86400), "day");
+ } else if (elapsedSeconds < 2629800) {
+     relativeLabel = relativeTime.format(-Math.floor(elapsedSeconds / 604800), "week");
+ } else if (elapsedSeconds < 31557600) {
+     relativeLabel = relativeTime.format(-Math.floor(elapsedSeconds / 2629800), "month");
+ } else {
+     relativeLabel = relativeTime.format(-Math.floor(elapsedSeconds / 31557600), "year");
+ }
+
+ lastUpdatedElement.textContent = `Updated ${relativeLabel}`;
+ lastUpdatedElement.dateTime = lastUpdated.toISOString();
+
