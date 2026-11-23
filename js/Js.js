@@ -42,20 +42,122 @@ const projects = [
 
 projects.sort((a, b) => a.year - b.year);
 
+const projectsPerBatch = 3;
 const projectsContainer = document.getElementById("projectsContainer");
-projectsContainer.innerHTML = projects.map((project) => `
-    <div class="project-card" data-category="${project.category}">
-        ${project.featured ? '<span class="badge">Featured</span>' : ""}
-        <figure>
-            <img src="${project.image}" alt="Preview thumbnail for the ${project.title} project" loading="lazy">
-            <figcaption>${project.title}</figcaption>
-        </figure>
-        <p>${project.description}</p>
-        <p><strong>Technologies:</strong> ${project.tech.join(", ")}</p>
-        <p><a href="${project.links.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="${project.links.live}" target="_blank" rel="noopener noreferrer">Live Demo</a></p>
-    </div>
-`).join("");
+const loadMoreProjectsButton = document.getElementById("loadMoreProjects");
+const projectFilters = {
+    all: () => true,
+    web: (card) => card.dataset.category === "web",
+    app: (card) => card.dataset.category === "app"
+};
+let visibleProjectCount = projectsPerBatch;
+let activeProjectFilter = "all";
+
+function createProjectCard(project, index) {
+    const card = document.createElement("div");
+    card.className = "project-card";
+    card.dataset.category = project.category;
+    card.dataset.index = String(index);
+    card.draggable = true;
+
+    if (project.featured) {
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = "Featured";
+        card.appendChild(badge);
+    }
+
+    const figure = document.createElement("figure");
+    const image = document.createElement("img");
+    image.src = project.image;
+    image.alt = `Preview thumbnail for the ${project.title} project`;
+    image.loading = "lazy";
+
+    const title = document.createElement("figcaption");
+    title.textContent = project.title;
+    figure.append(image, title);
+    card.appendChild(figure);
+
+    const description = document.createElement("p");
+    description.textContent = project.description;
+    card.appendChild(description);
+
+    const technologies = document.createElement("p");
+    const technologiesLabel = document.createElement("strong");
+    technologiesLabel.textContent = "Technologies:";
+    technologies.append(technologiesLabel, ` ${project.tech.join(", ")}`);
+    card.appendChild(technologies);
+
+    const links = document.createElement("p");
+    const githubLink = document.createElement("a");
+    githubLink.href = project.links.github;
+    githubLink.target = "_blank";
+    githubLink.rel = "noopener noreferrer";
+    githubLink.textContent = "GitHub";
+
+    const liveLink = document.createElement("a");
+    liveLink.href = project.links.live;
+    liveLink.target = "_blank";
+    liveLink.rel = "noopener noreferrer";
+    liveLink.textContent = "Live Demo";
+
+    links.append(githubLink, document.createTextNode(" "), liveLink);
+    card.appendChild(links);
+
+    card.addEventListener("dragstart", (event) => {
+        if (!event.dataTransfer) {
+            return;
+        }
+
+        event.dataTransfer.setData("text/plain", card.dataset.index);
+        event.dataTransfer.effectAllowed = "move";
+        card.classList.add("is-dragging");
+    });
+
+    card.addEventListener("dragover", (event) => {
+        event.preventDefault();
+        if (event.dataTransfer) {
+            event.dataTransfer.dropEffect = "move";
+        }
+    });
+
+    card.addEventListener("drop", (event) => {
+        event.preventDefault();
+        if (!event.dataTransfer) {
+            return;
+        }
+
+        const sourceIndexValue = event.dataTransfer.getData("text/plain");
+        const sourceIndex = Number(sourceIndexValue);
+        const targetIndex = Number(card.dataset.index);
+        if (!sourceIndexValue || !Number.isInteger(sourceIndex) || sourceIndex === targetIndex) {
+            return;
+        }
+
+        const [movedProject] = projects.splice(sourceIndex, 1);
+        projects.splice(targetIndex, 0, movedProject);
+        renderProjects();
+    });
+
+    card.addEventListener("dragend", () => {
+        card.classList.remove("is-dragging");
+    });
+
+    return card;
+}
+
+function renderProjects() {
+    projectsContainer.innerHTML = "";
+    projects.slice(0, visibleProjectCount).forEach((project, index) => {
+        const card = createProjectCard(project, index);
+        card.style.display = projectFilters[activeProjectFilter](card) ? "" : "none";
+        projectsContainer.appendChild(card);
+    });
+
+    loadMoreProjectsButton.disabled = visibleProjectCount >= projects.length;
+}
+
+renderProjects();
 
 console.log(projects);
 console.log(projects[1].title);
@@ -78,7 +180,15 @@ const savedTheme = localStorage.getItem("themePreference");
 let isDark = savedTheme === "dark";
 
  const nav = document.querySelector("nav");
-nav.querySelectorAll('a[href^="#"]').forEach((link) => {
+ const navLinks = Array.from(nav.querySelectorAll('a[href^="#"]'));
+ const navSections = navLinks
+     .map((link) => ({
+         link,
+         section: document.getElementById(link.getAttribute("href").slice(1))
+     }))
+     .filter(({ section }) => section);
+
+navLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
         const target = document.getElementById(link.getAttribute("href").slice(1));
         if (!target) {
@@ -91,14 +201,51 @@ nav.querySelectorAll('a[href^="#"]').forEach((link) => {
     });
 });
 
+function setActiveNavLink(activeLink) {
+    navLinks.forEach((link) => link.classList.remove("active"));
+    if (!activeLink) {
+        nav.classList.remove("has-active-link");
+        return;
+    }
+
+    activeLink.classList.add("active");
+    const navBounds = nav.getBoundingClientRect();
+    const linkBounds = activeLink.getBoundingClientRect();
+    nav.style.setProperty("--nav-indicator-left", `${linkBounds.left - navBounds.left}px`);
+    nav.style.setProperty("--nav-indicator-top", `${linkBounds.bottom - navBounds.top}px`);
+    nav.style.setProperty("--nav-indicator-width", `${linkBounds.width}px`);
+    nav.classList.add("has-active-link");
+}
+
+const navSectionObserver = new IntersectionObserver((entries) => {
+    const visibleSection = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((first, second) => first.boundingClientRect.top - second.boundingClientRect.top)[0];
+    if (!visibleSection) {
+        return;
+    }
+
+    const activeSectionLink = navSections.find(({ section }) => section === visibleSection.target);
+    if (activeSectionLink) {
+        setActiveNavLink(activeSectionLink.link);
+    }
+}, {
+    rootMargin: "-100px 0px -100px 0px",
+    threshold: 0
+});
+
+navSections.forEach(({ section }) => navSectionObserver.observe(section));
+
+window.addEventListener("resize", () => {
+    const activeLink = navLinks.find((link) => link.classList.contains("active"));
+    if (activeLink) {
+        setActiveNavLink(activeLink);
+    }
+});
+
  const backToTop = document.querySelector("#backToTop");
- const projectCards = document.querySelectorAll(".project-card");
- const projectFilters = {
-     all: () => true,
-     web: (card) => card.dataset.category === "web",
-     app: (card) => card.dataset.category === "app"
- };
  let filterAnimationId = 0;
+ const getProjectCards = () => projectsContainer.querySelectorAll(".project-card");
 
  function filterProjects(category) {
      const matchesCategory = projectFilters[category];
@@ -107,8 +254,9 @@ nav.querySelectorAll('a[href^="#"]').forEach((link) => {
          return;
      }
 
+     activeProjectFilter = category;
      const animationId = ++filterAnimationId;
-     projectCards.forEach((card) => {
+     getProjectCards().forEach((card) => {
          card.style.opacity = "0";
      });
 
@@ -117,13 +265,13 @@ nav.querySelectorAll('a[href^="#"]').forEach((link) => {
              return;
          }
 
-         projectCards.forEach((card) => {
+         getProjectCards().forEach((card) => {
              card.style.display = matchesCategory(card) ? "" : "none";
          });
 
          window.requestAnimationFrame(() => {
              if (animationId === filterAnimationId) {
-                 projectCards.forEach((card) => {
+                 getProjectCards().forEach((card) => {
                      if (matchesCategory(card)) {
                          card.style.opacity = "1";
                      }
@@ -213,6 +361,10 @@ nav.querySelectorAll('a[href^="#"]').forEach((link) => {
  document.getElementById("toggle-theme").addEventListener("click", toggleTheme);
  document.getElementById("project-filter").addEventListener("change", (event) => {
      filterProjects(event.target.value);
+ });
+ loadMoreProjectsButton.addEventListener("click", () => {
+     visibleProjectCount = Math.min(visibleProjectCount + projectsPerBatch, projects.length);
+     renderProjects();
  });
 
  backToTop.addEventListener("click", () => {

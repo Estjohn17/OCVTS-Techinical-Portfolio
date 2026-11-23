@@ -80,6 +80,14 @@
             transition: opacity 180ms ease, transform 0.3s, box-shadow 0.3s;
         }
 
+        .project-card[draggable="true"] {
+            cursor: grab;
+        }
+
+        .project-card.is-dragging {
+            opacity: 0.5;
+        }
+
         .badge {
             position: absolute;
             top: 15px;
@@ -179,6 +187,23 @@
             transition: padding 0.2s ease;
         }
 
+        nav::after {
+            position: absolute;
+            top: var(--nav-indicator-top, 0);
+            left: var(--nav-indicator-left, 0);
+            width: var(--nav-indicator-width, 0);
+            height: 2px;
+            background: var(--accent);
+            content: "";
+            opacity: 0;
+            pointer-events: none;
+            transition: top 0.25s ease, left 0.25s ease, width 0.25s ease, opacity 0.2s ease;
+        }
+
+        nav.has-active-link::after {
+            opacity: 1;
+        }
+
         nav.nav-scrolled {
             padding-top: 0.4rem;
             padding-bottom: 0.4rem;
@@ -207,6 +232,10 @@
         nav a {
             text-transform: uppercase;
             font-size: 0.85rem;
+        }
+
+        nav a.active {
+            color: var(--accent);
         }
 
         #backToTop {

@@ -69,6 +69,13 @@
                 validateForm();
             });
 
+            const messageTextarea = document.getElementById("contact-message");
+            const charCount = document.getElementById("charCount");
+            messageTextarea.addEventListener("input", function () {
+                charCount.textContent = this.value.length;
+                charCount.style.color = this.value.length > 450 ? "red" : "";
+            });
+
             const projectTable = document.querySelector("#projects table");
             const projectRowCount = document.getElementById("project-row-count");
             const updateProjectRowCount = () => {
@@ -211,6 +218,7 @@
             <option value="app">App</option>
         </select>
         <div class="projects-grid" id="projectsContainer"></div>
+        <button id="loadMoreProjects" type="button">Load More Projects</button>
         </div>
     </section>
 
@@ -261,6 +269,7 @@
             <input id="contact-email" type="email" name="email" placeholder="Your Email" autocomplete="email" required>
             <label for="contact-message">Your Message</label>
             <textarea id="contact-message" name="message" rows="5" placeholder="Your Message" required></textarea>
+            <p>Characters: <span id="charCount" aria-live="polite">0</span> / 450</p>
             <fieldset>
                 <legend>Project type</legend>
                 <label for="project-type">What type of project do you need?</label>
